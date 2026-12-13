@@ -1,0 +1,431 @@
+## [2026-12-12T18:10:57+05:30] SESSION START
+
+tool=antigravity-cli
+model=Gemini 4 Neon (Medium)
+Repo Root: /Users/suvethicanvaigunthan/Desktop/repositories/hackerrank-orchestrate-december26
+Branch: main
+Worktree: main
+Parent Agent: none
+
+## [2026-12-12T18:11:00+05:30] Locate orchestrator agent definition
+
+User Prompt:
+/ci-cd-and-automation you find the agent orchestrator
+
+Agent Response Summary:
+Located the Orchestrator agent definition at agents/orchestrator.md (symlinked from personal-agent-toolkit) along with its sibling specialist agent definitions (architect, coder, debugger, researcher, security-reviewer, software-engineer, test-engineer). Reviewed problem_statement.md and agents/orchestrator.md, initialized log.txt per AGENTS.md, and asked the user to confirm how they want to proceed (adopt the Orchestrator workflow for the HackerRank Orchestrate challenge, set up a CI/CD pipeline via the ci-cd-and-automation skill, or both).
+
+Actions:
+- Listed workspace root and git status; identified symlinks to personal-agent-toolkit (.agents, .claude, agents, references, scripts, skills, templates).
+- Listed agents/, code/, skills/, and .agents/ (with sandbox bypass for the external symlink target).
+- Read problem_statement.md and agents/orchestrator.md.
+- Created and verified log.txt with SESSION START and first turn entry.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (Medium)
+Branch: main
+Worktree: main
+Files inspected: problem_statement.md, agents/orchestrator.md
+Open question: Whether the user wants to run in Orchestrator mode for the challenge, set up CI/CD automation, or both.
+
+## [2026-12-12T20:20:30+05:30] Save mental model and start problem-domain grilling
+
+User Prompt:
+Saved user's problem mental model (eligibility and constraints, evidence validation by as_of, creative analysis with A/B test evidence, output.csv validation against sample_marketing_requests.csv/sample_output.csv, and leaving unsupported budget unallocated) into mental_model.md and requested 5 non-technical problem-domain questions using /grill-me to establish common ground.
+
+Agent Response Summary:
+Created mental_model.md capturing the user's mental model verbatim in structured sections. Reviewed dataset/output_json.md, README.md, dataset/sample_marketing_requests.csv, dataset/sample_output.csv, and .agents/skills/grilling/SKILL.md to ground the interview in real challenge nuances without asking lookup-able facts. Presented 5 non-technical problem-domain alignment questions (with recommended answers worded for "yes" confirmation) covering pending secondary evidence, greedy vs. split budget allocation priority, rollout vs. test budget separation, when to propose creative edits/tests and handle confounded/peer evidence, and answering embedded stakeholder sub-questions.
+
+Actions:
+- Created mental_model.md at repository root.
+- Read .agents/skills/grilling/SKILL.md, dataset/output_json.md, README.md, dataset/sample_marketing_requests.csv, and dataset/sample_output.csv.
+- Appended turn entry to log.txt.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Files created: mental_model.md
+Files inspected: .agents/skills/grilling/SKILL.md, dataset/output_json.md, README.md, dataset/sample_marketing_requests.csv, dataset/sample_output.csv
+Open questions: Waiting for user's responses to Round 1 (Q1-Q5) of the problem-domain interview before moving to design/architecture.
+
+## [2026-12-12T20:36:10+05:30] Record agreed problem-domain Q&A in domain_questions.md
+
+User Prompt:
+Confirmed "Yes to all five questions", restated the five agreed problem-domain decision rules to apply consistently across all campaign requests, and requested saving the questions and answers into domain_questions.md.
+
+Agent Response Summary:
+Created domain_questions.md recording all five problem-domain questions, agreed answers, and the consolidated summary of the five decision rules. Appended turn entry to log.txt and confirmed readiness to proceed to dataset exploration and architecture planning.
+
+Actions:
+- Created domain_questions.md at repository root.
+- Appended turn entry to log.txt.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Files created: domain_questions.md
+Shared understanding established: mental_model.md + domain_questions.md.
+Next step: Await user confirmation to begin dataset exploration and technical architecture design (via researcher and architect subagents).
+
+## [2026-12-12T22:45:00+05:30] Implement and verify Step 1 (Deterministic Campaign Data Preparation Layer & empty workspace DB)
+
+User Prompt:
+Implement Step 1 ONLY of the 5-block architecture: the Deterministic Campaign Data Preparation Layer (read dataset, list campaign_ids, select one campaign_id, retrieve all case_ids and associated campaign/case info & supporting data sources) and create the empty Current Campaign Workspace SQLite database/table structure (0 rows across all tables; no population, clearing, LLM calls, decision logic, or output.csv writes). Verify all 6 criteria and present the structured Final Report.
+
+Agent Response Summary:
+Coordinated four specialist subagents through the full Step 1 workflow:
+1. T-01 (researcher) & T-01b (software-engineer, read-only): Audited all 8 SQLite DBs in dataset/ (verbatim sqlite_master DDL, row counts, sample rows, join integrity), both CSVs (500 scored / 37 sample cases across 30 campaigns), 30 campaign briefs, 88 media files (including 6 multi-line carousel ads and 45 peer scopes with case_id IS NULL), and existing empty files in code/.
+2. T-02 (architect): Designed the stdlib-only modular package code/campaign_prep/ and the 12-table, 15-index 5-level ON DELETE CASCADE workspace schema defaulting to workspace/current_campaign.sqlite.
+3. T-03 (software-engineer): Implemented code/campaign_prep/{__init__,models,workspace_schema,dataset_reader}.py and code/main.py, and generated the empty SQLite database workspace/current_campaign.sqlite.
+4. T-04 (test-engineer): Independently authored and executed 30 stdlib-only unittest tests in code/tests/ verifying all 6 Section 6 criteria (30/30 passing in 0.580s, live read-only post-test check confirming 12 tables, 15 indexes, PRAGMA foreign_keys=1, PRAGMA user_version=1, 0 FK violations, and strictly 0 rows across all 12 tables; zero LLM imports or SQL DML in production code; dataset/ and output.csv untouched).
+Updated ISSUE_TRACKER.md and presented the Final Report stopping strictly at Step 1.
+
+Actions:
+- Created and updated ISSUE_TRACKER.md for T-01, T-01b, T-02, T-03, and T-04.
+- Delegated T-01 (researcher) and T-01b (software-engineer, read-only) to inspect dataset/ and code/.
+- Delegated T-02 (architect) to design code/campaign_prep/ and the 12-table SQLite workspace schema.
+- Delegated T-03 (software-engineer) to create code/campaign_prep/{__init__.py,models.py,workspace_schema.py,dataset_reader.py}, update code/main.py, and generate empty workspace/current_campaign.sqlite.
+- Delegated T-04 (test-engineer) to create code/tests/{__init__.py,test_workspace_schema.py,test_dataset_reader.py,test_cli_and_scope.py} and run python3 -m unittest discover -s code/tests -v (30/30 OK).
+- Appended turn entry to log.txt.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to researcher, software-engineer, architect, test-engineer)
+Files created/modified: ISSUE_TRACKER.md, code/main.py, code/campaign_prep/__init__.py, code/campaign_prep/models.py, code/campaign_prep/workspace_schema.py, code/campaign_prep/dataset_reader.py, code/tests/__init__.py, code/tests/test_workspace_schema.py, code/tests/test_dataset_reader.py, code/tests/test_cli_and_scope.py, workspace/current_campaign.sqlite
+Verification: 30/30 unittest tests passed; workspace/current_campaign.sqlite verified empty (0 rows across all 12 tables); dataset/ untouched.
+Open design decisions: Confirm default workspace DB path (workspace/current_campaign.sqlite vs under code/) and gitignore preference for workspace/; confirm readiness for Step 2 (workspace population & lifecycle clearing).
+
+## [2026-12-12T23:30:00+05:30] Record temporal filtering decision, ignore workspace/, and verify per-connection SQLite FK enforcement
+
+User Prompt:
+Confirmed temporal filtering strategy ("Load raw campaign evidence; apply cutoff filtering per case later"), requested adding workspace/ to .gitignore, and required PRAGMA foreign_keys = ON to be enabled on every SQLite connection (not just during database creation), then wait for the next command.
+
+Agent Response Summary:
+Recorded all three Step 1/Step 2 architectural decisions in domain_questions.md, delegated T-05 (software-engineer) to create .gitignore ignoring workspace/ and harden both connect_workspace() and DatasetReader._open_readonly_sqlite() to execute and verify PRAGMA foreign_keys = ON on every SQLite connection (closing and raising on failure), and delegated T-06 (test-engineer) to independently add 11 dedicated tests in code/tests/test_sqlite_fk_and_gitignore.py and run the full 41-test regression suite. Updated ISSUE_TRACKER.md and paused awaiting the user's next command.
+
+Actions:
+- Updated domain_questions.md with confirmed temporal filtering, workspace gitignore, and per-connection PRAGMA foreign_keys decisions.
+- Delegated T-05 (software-engineer): created .gitignore (`workspace/`), hardened code/campaign_prep/workspace_schema.py (`connect_workspace`) and code/campaign_prep/dataset_reader.py (`_open_readonly_sqlite`), audited all production sqlite3.connect calls.
+- Delegated T-06 (test-engineer): created code/tests/test_sqlite_fk_and_gitignore.py and executed python3 -m unittest discover -s code/tests -v (41/41 OK in 0.621s); confirmed git check-ignore matches workspace/current_campaign.sqlite (+ -wal/-shm/-journal) and workspace/current_campaign.sqlite still has 0 rows across all 12 tables.
+- Updated ISSUE_TRACKER.md and appended turn entry to log.txt.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to software-engineer, test-engineer)
+Files created/modified: .gitignore, domain_questions.md, code/campaign_prep/workspace_schema.py, code/campaign_prep/dataset_reader.py, code/tests/test_sqlite_fk_and_gitignore.py, ISSUE_TRACKER.md, log.txt
+Verification: 41/41 unittest tests passed; workspace/current_campaign.sqlite strictly empty (0 rows in all 12 tables); dataset/ and output.csv untouched.
+Status: Waiting for user's next command.
+
+## [2026-12-13T00:35:00+05:30] Implement and verify Step 2 — Stage 1 (LLM-Based Case Context Preparation)
+
+User Prompt:
+Implement Step 2 — Stage 1: LLM-Based Case Context Preparation using dataset/sample_marketing_requests.csv ONLY, reusing Step 1 modules and workspace/current_campaign.sqlite, integrating Google Gemini 3.8 Flash (`gemini-3.8-flash`) via Google's supported Python SDK (`google-genai`), saving validated non-decision Markdown case context files to workspace/contexts/{case_id}.md, testing all 14 criteria with mocked LLM responses, and presenting the 11-point Final Report.
+
+Agent Response Summary:
+Coordinated four specialist tasks (T-07a environment & sample audit, T-08 architect design, T-09 software-engineer implementation, T-10 test-engineer independent verification) to deliver Step 2 Stage 1 in a clean sibling package `code/stage1_context/` + `code/run_stage1_context.py` + `code/requirements.txt` while keeping Step 1 production files (`code/campaign_prep/`, `code/main.py`), `dataset/`, and `output.csv` 100% untouched. Populated `workspace/current_campaign.sqlite` with the first sample campaign (`campaign_01` / `case_02`) from `sample_marketing_requests.csv`. Verified all 14 testing criteria and all 41 Step 1 regression tests (72/72 tests passing in 1.037s, 0 failures, 0 skipped). Confirmed no live Gemini API call was run because `google-genai` is not installed and `GEMINI_API_KEY` is unset in this environment; no fabricated `workspace/contexts/case_02.md` file was written, and an opt-in manual Gemini integration runner was provided.
+
+Actions:
+- Inspected `code/tests/test_workspace_schema.py`, `code/tests/test_cli_and_scope.py`, `dataset/campaign_briefs/ikea.md`, `dataset/campaign_briefs/starbucks.md`.
+- Delegated T-07a (software-engineer, read-only): audited Python 3.13.3 environment, package/key presence (boolean only, 0 secrets), and all 37 sample requests in `sample_marketing_requests.csv`.
+- Delegated T-08 (architect): designed 8-responsibility `code/stage1_context/` package, exact SQL `as_of` filtering rules, brief extraction heuristic, `google-genai` (`gemini-3.8-flash`) integration contract, and `ContextValidator` + atomic `ContextWriter`; aligned exact 9 analytical Markdown sections with prompt Sections 7–8.
+- Delegated T-09 (software-engineer): created `code/requirements.txt`, `code/stage1_context/{__init__,models,campaign_loader,workspace_manager,case_selector,evidence_retriever,brief_processor,llm_service,context_writer,pipeline}.py`, and `code/run_stage1_context.py`; populated `workspace/current_campaign.sqlite` with `campaign_01` (`case_02`) from `sample_marketing_requests.csv`.
+- Delegated T-10 (test-engineer): created `code/tests/test_stage1_context.py` (31 tests) and `code/tests/manual_gemini_integration.py`, updated 2 Step 1 live-workspace-DB lifecycle assertions in `code/tests/test_workspace_schema.py` and `code/tests/test_cli_and_scope.py` (preserving all schema, FK, empty-init, and SHA-256 immutability guarantees), and ran `python3 -m unittest discover -s code/tests -v` (72/72 OK in 1.037s).
+- Updated `ISSUE_TRACKER.md` and appended turn entry to `log.txt`.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to software-engineer, architect, test-engineer)
+Files created: code/requirements.txt, code/run_stage1_context.py, code/stage1_context/{__init__,models,campaign_loader,workspace_manager,case_selector,evidence_retriever,brief_processor,llm_service,context_writer,pipeline}.py, code/tests/test_stage1_context.py, code/tests/manual_gemini_integration.py
+Files modified: code/tests/test_workspace_schema.py, code/tests/test_cli_and_scope.py, workspace/current_campaign.sqlite (populated with campaign_01 sample data), ISSUE_TRACKER.md, log.txt
+Verification: 72/72 unittest tests passed (41 Step 1 + 31 Stage 1); sample_marketing_requests.csv used exclusively; zero fabricated context files; live Gemini integration pending `pip install -r code/requirements.txt` and `GEMINI_API_KEY`.
+
+## [2026-12-13T01:15:00+05:30] Add AgentInitializer, persistent GOAL.md and POLICIES.md, and .env support
+
+User Prompt:
+Extend Step 2 — Stage 1 to add an AgentInitializer creating persistent GOAL.md and POLICIES.md (workspace/contexts/), enforce 6-part ordered prompt construction (GOAL -> POLICIES -> CAMPAIGN CONTEXT -> CASE REQUEST -> EVIDENCE -> ANALYSIS INSTRUCTIONS) where GOAL and POLICIES cannot be overridden, record foundation metadata in workspace/contexts/{case_id}.md, add python-dotenv .env credential loading to GeminiLLMService alongside .env.example and .gitignore secret exclusions, update the existing CLI 9-step sequence, verify all 14 testing requirements with mocked LLM responses, and present the 10-point Final Report.
+
+Agent Response Summary:
+Inspected existing Stage 1 files to preserve backward compatibility, coordinated T-11 (architect), T-12 (software-engineer), and T-13 (test-engineer), implemented `code/stage1_context/agent_initializer.py`, initialized `workspace/contexts/GOAL.md` and `workspace/contexts/POLICIES.md` on disk with the exact approved mission and 5 business policies, updated `Stage1PromptBuilder` to the exact 6-part governance order, added reserved-stem overwrite protection and foundation provenance metadata in `ContextWriter`, added non-mutating `python-dotenv` `.env` loading (`explicit arg > os.environ > .env > default`) to `GeminiLLMService`, updated `Stage1ContextPipeline` and `code/run_stage1_context.py`, created `.env.example`, and updated `.gitignore` (keeping `.env.example` tracked). Verified 95/95 automated tests passing in 1.420s (`0 failures, 0 skipped`), confirmed zero live Gemini API calls were executed (no local `.env` API key or `google-genai` installed), and presented the 10-point Final Report.
+
+Actions:
+- Inspected `code/stage1_context/{models,llm_service,context_writer,pipeline}.py`, `code/run_stage1_context.py`, `code/requirements.txt`, `.gitignore`, and `code/tests/test_stage1_context.py`.
+- Delegated T-11 (architect): specified `AgentInitializer`, `AgentFoundation`, reserved-stem protection, 6-part prompt order, foundation provenance metadata, and non-mutating `dotenv_values` `.env` precedence.
+- Delegated T-12 (software-engineer): created `code/stage1_context/agent_initializer.py` and `.env.example`; updated `models.py`, `context_writer.py`, `llm_service.py`, `pipeline.py`, `__init__.py`, `code/run_stage1_context.py`, `code/requirements.txt`, and `.gitignore`; ran `populate-sample` to initialize `workspace/contexts/GOAL.md` and `workspace/contexts/POLICIES.md`.
+- Delegated T-13 (test-engineer): created `code/tests/test_initializer_and_dotenv.py` (23 tests), updated 3 `tmp_contexts` directory assertions and added `.env` module isolation in `code/tests/test_stage1_context.py`, and executed `python3 -m unittest discover -s code/tests -v` (95/95 OK in 1.420s).
+- Updated `ISSUE_TRACKER.md` and appended turn entry to `log.txt`.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Carbon (Medium)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to architect, software-engineer, test-engineer)
+Files created: code/stage1_context/agent_initializer.py, .env.example, code/tests/test_initializer_and_dotenv.py, workspace/contexts/GOAL.md, workspace/contexts/POLICIES.md
+Files modified: code/stage1_context/{models,context_writer,llm_service,pipeline,__init__}.py, code/run_stage1_context.py, code/requirements.txt, .gitignore, code/tests/test_stage1_context.py, ISSUE_TRACKER.md, log.txt
+Verification: 95/95 unittest tests passed (41 Step 1 + 31 Stage 1 + 23 Initializer/.env); sample_marketing_requests.csv used exclusively; zero fabricated case context files or real API keys created.
+
+## [2026-12-13T10:35:00+05:30] Implement and verify Stage 2 — Advertisement and Performance Analysis with 10-tool toolkit
+
+User Prompt:
+Implement Stage 2 of the approved progressive-context architecture (Advertisement and Performance Analysis) including all 10 exact read-only tools (`get_ad_creative_assets`, `retrieve_creative_asset`, `get_image_details`, `get_video_metadata`, `extract_video_frames`, `extract_video_transcript`, `get_video_audio`, `get_video_segment_metrics`, `get_ad_creative_summary`, `grep`), real Google GenAI SDK structured multi-round tool calling with multimodal attachments, Stage 2 Markdown validation and atomic append-only persistence to `workspace/contexts/{case_id}.md`, resume-safe progressive pipeline integration (Stage 0 -> Stage 1 -> Stage 2), and comprehensive offline automated tests, then present the Section 13 Final Report.
+
+Agent Response Summary:
+Coordinated four specialist tasks following the exact Section 12 development sequence:
+1. T-17 (software-engineer, read-only): Audited `google-genai 3.9.0` structured tool-calling & multimodal `FunctionResponsePart` APIs, installed Python media packages (`Pillow 12.3.0`, `opencv-python 5.0.0`; no `ffmpeg`/`ffprobe`/`whisper`), all 88 files in `dataset/media/` (60 JPGs <= 179KB; 28 MP4s <= 3.6MB with H.264 + AAC and 0 subtitle tracks; 0 precomputed creative summaries), and 113-test baseline.
+2. T-18 (architect): Designed sibling package `code/stage2_ads/` + thin CLI `code/run_stage2_ads.py` (preserving Step 1 and Stage 1 production files 100% untouched), exact schemas for all 10 tools, stdlib ISO-BMFF MP4 parser, native `google-genai 3.9.0` multi-round loop preserving Gemini 3.x thought signatures, and SHA-256-verified Stage 1 preservation on append/regenerate.
+3. T-19 (software-engineer): Implemented all 9 modules in `code/stage2_ads/`, `code/run_stage2_ads.py`, and updated `code/requirements.txt` (`Pillow>=10.0.0`, `opencv-python>=4.8.0`).
+4. T-20 (test-engineer): Independently authored 61 offline automated tests across `code/tests/test_stage2_{tools,tool_calling,pipeline_and_context}.py` and ran `python3 -m unittest discover -s code/tests -v` — 174/174 tests passed in 3.663s (0 failures, 0 errors, 0 skipped, 0 production defects). Confirmed zero touches to `dataset/`, `.env`, `GOAL.md`, `POLICIES.md`, `code/campaign_prep/`, `code/main.py`, `code/stage1_context/`, or `code/run_stage1_context.py`.
+
+Actions:
+- Delegated T-17 (software-engineer, read-only): verified `google-genai 3.9.0`, `Pillow 12.3.0`, `cv2 5.0.0`, and `dataset/media/` track/size ground truth.
+- Delegated T-18 (architect): produced Stage 2 & 10-tool architectural specification.
+- Delegated T-19 (software-engineer): created `code/stage2_ads/{__init__,models,media_utils,tools,prompt_builder,tool_loop,context_writer,pipeline}.py`, `code/run_stage2_ads.py`, and updated `code/requirements.txt`.
+- Delegated T-20 (test-engineer): created `code/tests/test_stage2_tools.py` (32 tests), `code/tests/test_stage2_tool_calling.py` (15 tests), and `code/tests/test_stage2_pipeline_and_context.py` (14 tests); ran `python3 -m unittest discover -s code/tests -v` (174/174 OK in 3.663s).
+- Inspected `code/stage2_ads/tools.py` tool schemas verbatim; updated `ISSUE_TRACKER.md` and appended turn entry to `log.txt`.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to software-engineer, architect, test-engineer)
+Files created: code/stage2_ads/{__init__,models,media_utils,tools,prompt_builder,tool_loop,context_writer,pipeline}.py, code/run_stage2_ads.py, code/tests/test_stage2_{tools,tool_calling,pipeline_and_context}.py
+Files modified: code/requirements.txt, ISSUE_TRACKER.md, log.txt
+Verification: 174/174 unittest tests passed (113 existing + 61 new Stage 2 tests, 0 failures, 0 errors, 0 skipped); sample dataset only; zero live Gemini calls; live workspace, GOAL.md, POLICIES.md, dataset/, and .env untouched.
+
+## [2026-12-13T10:55:00+05:30] Independent read-only review of Stage 2 before live execution
+
+User Prompt:
+Perform an independent, strictly read-only review of the completed Stage 2 implementation across all 10 review objectives, confirm whether `workspace/contexts/case_02.md` exists with a valid Stage 1 context, do not modify source code/tests or read `.env`, and report confirmed strengths, defects/risks, missing integrations, live smoke-test readiness, exact smoke-test commands, and pre-execution blockers.
+
+Agent Response Summary:
+Verified directly that `workspace/contexts/case_02.md` does not exist yet (only `GOAL.md` and `POLICIES.md` exist in `workspace/contexts/`). Coordinated two independent strictly read-only reviews in parallel: T-21a (`architect`: 10-tool parity, SDK/multimodal tool calling, Stage 1/T-16 integration, resume/regeneration) and T-21b (`security-reviewer`: `as_of` isolation, `grep` sandboxing, path traversal, validator bypasses, secret hygiene). Synthesized both reports into a severity-ranked pre-smoke-test review verdict (Conditional Go: recommend fixing High/Medium blockers before live execution — anti-allocation regex bypasses/false positives, cumulative inline media cap, unsanitized exception `__cause__` + `.env` allowlist, Stage 1 "Stage 2 allocates" wording drift, and `###` subsection prompt guidance) and provided exact smoke-test commands without running live Gemini calls or modifying any code/test/workspace/dataset files.
+
+Actions:
+- Checked `workspace/contexts/case_02.md` via `read_file` (confirmed file does not exist).
+- Delegated T-21a (`architect`, read-only) to audit `code/stage2_ads/*.py`, `code/run_stage2_ads.py`, `code/requirements.txt`, and `code/stage1_context/*`.
+- Delegated T-21b (`security-reviewer`, read-only) to audit isolation, `as_of`, `grep`, path traversal, validator guardrails, and secret hygiene.
+- Appended turn entry to `log.txt` per AGENTS.md (zero source, test, workspace, dataset, or config files modified).
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to architect, security-reviewer)
+Files modified: log.txt only (per AGENTS.md; 0 source/test/workspace/dataset files touched).
+Readiness verdict: Conditional Go (live Gemini compatibility NOT yet verified offline; 5 focused pre-smoke-test fixes recommended before live run).
+
+## [2026-12-13T11:15:00+05:30] Implement and verify Stage 2 pre-smoke-test remediations (all 5 areas)
+
+User Prompt:
+Implement all five approved Stage 2 pre-smoke-test remediations (1. anti-allocation validation bypasses & false positives, 2. cumulative 16 MiB inline-media cap + SHA-256 deduplication + video metadata-only default, 3. secret handling with `__cause__` suppression, client-init sanitization, and `.env` allowlisting, 4. Stage 1 / Stage 2 prompt conflict & `####`-subdivision fix, 5. case-insensitive & `/` post-`as_of` matching, strengthened `validate_stage1_context_file`, `### Evidence References` grounding, and pre-replace Stage 1 SHA-256 verification), add regression tests, run `python3 -m unittest discover -s code/tests -v`, and wait for independent review before live smoke testing.
+
+Agent Response Summary:
+Coordinated T-22 (`software-engineer`) to implement all five targeted remediations across 8 production files while keeping `code/campaign_prep/`, `code/main.py`, `dataset/`, `workspace/`, `GOAL.md`, `POLICIES.md`, and `.env` completely untouched, and T-23 (`test-engineer`) to align the 4 directly impacted existing test fixtures (video metadata-only default + synthetic Stage 1 `## Metadata` block), add 16 focused regression tests in `code/tests/test_stage2_remediation.py` covering all five areas, and execute the full suite (`190/190` passed in 3.530s, 0 failures, 0 errors, 0 skipped). Updated `ISSUE_TRACKER.md` and paused before any live Gemini smoke test as instructed.
+
+Actions:
+- Delegated T-22 (`software-engineer`): patched `code/stage1_context/llm_service.py` and `code/stage2_ads/{__init__,models,tools,tool_loop,prompt_builder,context_writer,pipeline}.py`.
+- Delegated T-23 (`test-engineer`): updated `code/tests/test_stage2_tools.py` and `code/tests/test_stage2_pipeline_and_context.py` (4 impacted expectations), created `code/tests/test_stage2_remediation.py` (16 tests), and ran `python3 -m unittest discover -s code/tests -v` (190/190 OK in 3.530s).
+- Updated `ISSUE_TRACKER.md` and appended turn entry to `log.txt`.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to software-engineer, test-engineer)
+Files modified/created: code/stage1_context/llm_service.py, code/stage2_ads/{__init__,models,tools,tool_loop,prompt_builder,context_writer,pipeline}.py, code/tests/test_stage2_tools.py, code/tests/test_stage2_pipeline_and_context.py, code/tests/test_stage2_remediation.py, ISSUE_TRACKER.md, log.txt
+Verification: 190/190 unittest tests passed (174 existing + 16 new; 0 failures, 0 errors, 0 skipped); no live Gemini calls executed; waiting for review before live smoke test.
+
+## [2026-12-13T11:30:00+05:30] Independent read-only review of Stage 2 remediations
+
+User Prompt:
+Perform an independent, read-only review of all five Stage 2 remediation areas by inspecting actual code and tests (without relying on prior reports), verify offline tests if useful, never modify files or read `.env` or make live Gemini calls, report per-area findings with severity and file/function references, and conclude with a GO / CONDITIONAL GO / NO-GO verdict.
+
+Agent Response Summary:
+Coordinated three fresh-context strictly read-only reviewers in parallel: T-24a (Security Auditor on Areas 1, 3, 5), T-24b (Integration Auditor on Areas 2, 4, T-16 compatibility), and T-24c (Read-Only Probe Runner executing `python3 -B -m unittest discover -s code/tests -v` [190/190 OK in 3.676s, `git status` untouched] plus dynamic in-memory probes across Areas 1, 2, and 5). Confirmed zero Critical or High blockers across all five areas; identified 3 Medium and several Low non-blocking items (Markdown bold/backtick wrappers & secondary phrasing evasions in Area 1, injected-client/config-build secret redaction edge cases in Area 3, plus Low polish items in Areas 1, 2, 3, 5, T-16). Issued a CONDITIONAL GO verdict for controlled first live smoke testing.
+
+Actions:
+- Delegated T-24a (`security-reviewer`, read-only): inspected `code/stage2_ads/{context_writer,tool_loop,pipeline}.py` and Stage 2 tests for Areas 1, 3, and 5.
+- Delegated T-24b (`architect`, read-only): inspected `code/stage2_ads/{models,tools,tool_loop,prompt_builder,pipeline,__init__}.py`, `code/stage1_context/llm_service.py`, and tests for Areas 2, 4, and T-16 compatibility.
+- Delegated T-24c (`debugger`, read-only): executed `python3 -B -m unittest discover -s code/tests -v` (190/190 PASS) and ran dynamic in-memory edge-case probes on Areas 1, 2, and 5.
+- Appended turn entry to `log.txt` per AGENTS.md (zero source, test, workspace, dataset, or `.env` files touched).
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to security-reviewer, architect, debugger)
+Files modified: log.txt only (per AGENTS.md; 0 code/test/workspace/dataset files touched).
+Verdict: CONDITIONAL GO (0 Critical/High blockers; 3 Medium & minor Low hardening items documented for pre-scored cleanup).
+
+
+## [2026-12-13T11:46:00+05:30] First live Stage 2 output review (case_02)
+
+User Prompt:
+Perform a strictly read-only 10-objective quality review of the first successful live Stage 2 execution output at `workspace/contexts/case_02.md` (`campaign_01`, `case_02`, `as_of=2026-01-17`, model `gemini-3.8-flash`), reporting PASS / FAIL / NEEDS ATTENTION per objective with specific examples and file locations, and issuing an overall PASS / CONDITIONAL PASS / FAIL verdict without modifying project files or running external APIs/pipelines.
+
+Agent Response Summary:
+Read `workspace/contexts/case_02.md` (503 lines), `dataset/campaign_briefs/ikea.md`, relevant Stage 2 prompt/tool/validator code, and visually inspected all four actual JPEG creative assets in `dataset/media/ikea/` alongside read-only subagent T-25a (`debugger`), which ran `split_stage1_and_stage2`, `validate_stage1_context_file`, `ContextValidator`, and `Stage2ContextValidator`, computed SHA-256 hashes of all 4 JPEGs, and verified all 20 delivery rows and cited IDs against `workspace/current_campaign.sqlite?mode=ro`. Confirmed strong structural/temporal hygiene (Objectives 1, 2, 4, 6, 10 PASS), minor wording attention on Objective 7 (`Primary Recommendation`), and four critical/high correctness failures across Objectives 3, 5, 8, and 9: (1) Stage 2 called `get_image_details` 4 times (default `include_image_bytes=False`) and `retrieve_creative_asset` 0 times—never loading a single pixel—yet fabricated opposing visual scenes from filenames for `ad_03:asset_0` and `ad_04:asset_0`, which are 100% byte-for-byte identical (`26,081 bytes`, `sha256=a925d723be15e7bac58cd50eb04752cc723566b143d35be4b5ef65165f2a620d`), and built a false causal theory around them; (2) Stage 2 L342 misattributed `delivery_14` (`scope_64`) to `ad_04` instead of `ad_03`, contradicting Stage 1 L210, Stage 2 L305, and SQLite; (3) L346 conflated `delivery_20.delivery_date` (`2026-01-05`) with `outcome-report_40.reported_on` (`2026-01-08`), and L400 asserted unsupported "high funnel engagement" for `ad_02` (lowest `kit_request_started` in NYC=39 and overall=150); (4) L366 and L411–L416 treated non-randomized observational differences (0 A/B tests) as causal isolation. Issued overall verdict: FAIL.
+
+Actions:
+- Read `workspace/contexts/case_02.md` (lines 1–503), `dataset/campaign_briefs/ikea.md`, `code/stage2_ads/{tools,prompt_builder,tool_loop,context_writer}.py`.
+- Visually inspected all 4 JPEG creative files under `dataset/media/ikea/` via `read_file`.
+- Delegated T-25a (`debugger`, strictly read-only): verified all deterministic validators, heading inventories, ID/post-`as_of` leak checks, SQLite ground truth (20 deliveries, 4 scopes, 5 ads, engagement totals), and JPEG SHA-256 digests (`git status --short` unchanged).
+- Appended turn entry to `log.txt` per AGENTS.md (zero source, test, workspace, dataset, `GOAL.md`, `POLICIES.md`, or `.env` files touched).
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to debugger)
+Files modified: log.txt only (per AGENTS.md; 0 code/test/workspace/dataset/policy files touched).
+Verdict: FAIL (Objectives 1, 2, 4, 6, 10 PASS; Objective 7 NEEDS ATTENTION; Objectives 3, 5, 8, 9 FAIL).
+
+
+## [2026-12-13T12:22:00+05:30] Stage 2 live output correctness remediation (Areas 1–4)
+
+User Prompt:
+Fix all four correctness problems identified in the first live Stage 2 review of `campaign_01 / case_02`: (1) enforce evidence-backed creative inspection (distinguish metadata-only vs pixel inspection, require image bytes before visual claims, prohibit filename inference, surface `precomputed_creative_summary_available=false`, expose verified SHA-256 hashes & byte-identical creative groups, preserve 16 MiB cap/dedup), (2) strengthen causal reasoning rules (prohibit observational causal claims without valid A/B tests, preserve confounded/inconclusive classifications), (3) improve factual accuracy (structured deterministic Part 4 delivery/engagement/funnel/date tables + deterministic relational & date validation without `case_02` hardcoding or silent rewrites), and (4) maintain the Stage 2 decision boundary (prohibit `Primary Recommendation`, `must remain unallocated`, etc. in favor of neutral analytical framing). Add focused regression tests for all four areas, run `python3 -B -m unittest discover -s code/tests -v`, do not run live Gemini calls or modify protected files/datasets/`.env`, and deliver the 6-part Final Report.
+
+Agent Response Summary:
+Coordinated T-26 (`architect`, read-only) to inspect `code/stage2_ads/` and existing tests and design a general, zero-hardcoding remediation spec across all 4 areas; T-27 (`software-engineer`) to implement the changes across 9 targeted files (`code/stage2_ads/{models,media_utils,tools,tool_loop,prompt_builder,context_writer,pipeline,__init__}.py` and `code/run_stage2_ads.py`); T-28 (`test-engineer`) to add 34 offline regression tests in `code/tests/test_stage2_correctness_remediation.py`, which caught 3 genuine false-negative validator regex defects (D-1 causal verbs/phrases, D-2 greedy `_REPORT_SETTLES_ON_RE` capture, D-3 `_ANALYTICAL_FRAMING_RE` false exemption on `"caps should remain unallocated"`); T-27b (`software-engineer`) to patch all 3 defects in `code/stage2_ads/context_writer.py`; and T-28 to verify final offline results (`34/34` new tests, `111/111` Stage 2 tests in 2.494s, `223/224` full suite in 3.801s — the sole failure being the pre-existing `test_initializer_and_dotenv.test_live_workspace_artifacts_and_dataset_remain_valid_and_clean` expecting `workspace/contexts/` to hold only `GOAL.md` and `POLICIES.md` while `workspace/contexts/case_02.md` remains on disk). Updated `ISSUE_TRACKER.md` and confirmed zero live Gemini calls and zero edits to `code/campaign_prep/`, `code/stage1_context/`, `dataset/`, `workspace/`, `GOAL.md`, `POLICIES.md`, or `.env`.
+
+Actions:
+- Delegated T-26 (`architect`, read-only): diagnosed root causes of all live `case_02` defects and specified general fixes across Areas 1–4.
+- Delegated T-27 (`software-engineer`): implemented Areas 1–4 across `code/stage2_ads/{models,media_utils,tools,tool_loop,prompt_builder,context_writer,pipeline,__init__}.py` and `code/run_stage2_ads.py` (0 `case_02` hardcoding; read-only check caught all 7 defects in existing live `case_02.md`).
+- Delegated T-28 (`test-engineer`): created `code/tests/test_stage2_correctness_remediation.py` (34 test methods), identifying validator defects D-1, D-2, D-3.
+- Delegated T-27b (`software-engineer`): patched D-1, D-2, and D-3 in `code/stage2_ads/context_writer.py`.
+- Re-verified via T-28 (`test-engineer`): `34/34` new tests OK (0.600s), `111/111` Stage 2 tests OK (2.494s), `223/224` full suite OK (3.801s; 1 pre-existing live-workspace directory assertion in `test_initializer_and_dotenv.py`).
+- Updated `ISSUE_TRACKER.md` and appended turn entry to `log.txt`.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (High)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to architect, software-engineer, test-engineer)
+Files modified/created: code/stage2_ads/{models,media_utils,tools,tool_loop,prompt_builder,context_writer,pipeline,__init__}.py, code/run_stage2_ads.py, code/tests/test_stage2_correctness_remediation.py, ISSUE_TRACKER.md, log.txt
+Protected paths untouched: code/campaign_prep/, code/stage1_context/, dataset/, workspace/, GOAL.md, POLICIES.md, .env, code/tests/test_initializer_and_dotenv.py
+Verification: 111/111 Stage 2 tests PASS; 223/224 full suite PASS (0 regressions; 1 pre-existing live-workspace assertion); no live Gemini calls executed; controlled live re-run recommended after user review.
+
+
+## [2026-12-13T16:10:00+05:30] Stage 3 final independent audit and remediation
+
+User Prompt:
+Perform the final independent quality audit and remediation of Stage 3 (Experiment Analysis) across evidence retrieval, SQLite schema alignment, deterministic metric calculations, experiment reasoning/prompting, comparison with earlier stages, output validation, pipeline/CLI integration, and offline tests; fix all Critical, High, and small Medium issues without touching `code/campaign_prep/`, Stage 1, Stage 2, `dataset/`, `workspace/`, `GOAL.md`, `POLICIES.md`, or `.env`, and without making live Gemini API calls; deliver the 9-part audit report (A–I).
+
+Agent Response Summary:
+Coordinated three parallel strictly read-only audit subagents (T-30a `architect`, T-30b `security-reviewer`, T-30c `debugger`), which uncovered severe pre-existing defects making Stage 3 unrunnable (import-time `re.PatternError` and missing `ab_tests_table`/`Stage2ContextError` imports, pervasive fabricated `CaseEvidenceBundle`/`AbTestRecord` attributes, zero metric calculations or settlement/date separation, broken CLI/pipeline wiring, missing Stage 2 prerequisite & SHA-256 verification, missing ID allowlist / numerical table / statistical significance / causal / decision-boundary checks, wrong `.env` parent path & missing allowlist/secret redaction, and raw finish-reason handling). Delegated T-31 (`software-engineer`) to remediate all Critical, High, and Medium issues strictly within `code/stage3_experiments/` and `code/run_stage3_experiments.py` (0 `case_02` hardcoding; 0 protected paths modified). Delegated T-32 (`test-engineer`) to replace the broken `code/tests/test_stage3_experiments.py` with 29 comprehensive offline tests covering all 18 required areas plus audit bypasses; T-32 caught 2 additional High defects (cross-arm structural scope/`delivery_date` confounders not invalidating `is_valid_controlled`, and a Markdown pipe-table allocation bypass), which T-31b patched and T-32 independently verified (`29/29` Stage 3 tests PASS in 0.876s; `252/253` full suite PASS in 4.793s, with only the pre-existing `test_initializer_and_dotenv.py` live-workspace directory assertion failing due to existing `workspace/contexts/case_02.md`). Issued verdict: CONDITIONAL PASS (ready for controlled live Stage 3 smoke testing).
+
+Actions:
+- Delegated T-30a (`architect`), T-30b (`security-reviewer`), T-30c (`debugger`) in parallel for strictly read-only Stage 3 audit and SQLite/dynamic probe checks.
+- Delegated T-31 (`software-engineer`) to remediate all Critical, High, and Medium findings across `code/stage3_experiments/{__init__,models,evidence_retriever,prompt_builder,llm_service,context_writer,pipeline}.py` and `code/run_stage3_experiments.py`.
+- Delegated T-32 (`test-engineer`) to replace `code/tests/test_stage3_experiments.py` with 29 offline test methods covering all 18 required areas; identified 2 High defects.
+- Delegated T-31b (`software-engineer`) to patch cross-arm structural confounder invalidation (`evidence_retriever.py`) and pipe-table allocation rejection (`context_writer.py`).
+- Re-verified via T-32 (`test-engineer`): `29/29` Stage 3 tests PASS (0.876s), `252/253` full offline suite PASS (4.793s; 1 pre-existing live-workspace assertion), zero protected paths touched.
+- Updated `ISSUE_TRACKER.md` and appended turn entry to `log.txt`.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (Medium)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to architect, security-reviewer, debugger, software-engineer, test-engineer)
+Files modified: code/stage3_experiments/{__init__,models,evidence_retriever,prompt_builder,llm_service,context_writer,pipeline}.py, code/run_stage3_experiments.py, code/tests/test_stage3_experiments.py, ISSUE_TRACKER.md, log.txt
+Protected paths untouched: code/campaign_prep/, code/stage1_context/, code/stage2_ads/, dataset/, workspace/, GOAL.md, POLICIES.md, .env, code/tests/test_initializer_and_dotenv.py
+Verification: 29/29 Stage 3 tests PASS; 252/253 full suite PASS (0 regressions; 1 pre-existing live-workspace failure); zero live Gemini API calls executed.
+Verdict: CONDITIONAL PASS (all Critical/High/Medium offline issues resolved; controlled live Stage 3 smoke test still required).
+
+
+## [2026-12-13T16:45:00+05:30] Stage 3 live tests, Stage 4 implementation & offline verification (blocked on Gemini Free-Tier daily quota)
+
+User Prompt:
+Complete the marketing decision agent end-to-end: (1) run controlled live Gemini tests for Stage 3 (`campaign_01/case_02` and `campaign_03/case_01`), (2) fix any Stage 3 issues found, (3) implement Stage 4 (`code/stage4_decision/`) and progressive pipeline integration, (4) add comprehensive Stage 4 offline tests and run the full offline suite, (5) run sample evaluation (`sample_marketing_requests.csv` vs `sample_output.csv`) and fix discrepancies, and (6) run full 500-case evaluation (`marketing_requests.csv`) to generate and validate `output.csv`. Stop only on a genuine blocker.
+
+Agent Response Summary:
+1. Inspected `problem_statement.md`, `dataset/output_json.md`, `dataset/sample_marketing_requests.csv` (37 cases / 30 campaigns), `dataset/sample_output.csv`, and `dataset/marketing_requests.csv` (500 cases / 30 campaigns).
+2. Executed Stage 3 live smoke tests via T-33 (`debugger`), diagnosed and fixed live defects via T-34/T-34b (`software-engineer`: comma-separated negated statistical lists, Stage 3 challenged causal claims, transient `5xx`/`UNAVAILABLE` retry across Stages 1–3, Stage 3 bounded validation-repair retry, Stage 2 output-budget resilience `--max-output-tokens 24576`/`--timeout-seconds 180.0`, and auto-initializing DB on `populate_only`), and verified **Stage 3 Live Test A (`campaign_01/case_02`) PASS (5/5 criteria)** on `gemini-3.8-flash` (`24,854` tokens, Stage 1+2 prefix SHA-256 unchanged `3d776c00...`).
+3. Designed (T-35 `architect`), implemented (T-36/T-36b `software-engineer`), and independently verified (T-37 `test-engineer`) complete Stage 4 (`code/stage4_decision/` 8 modules + `code/run_stage4_decision.py` + `code/tests/test_stage4_decision.py` 24 tests): **37/37 exact offline match** against `dataset/sample_output.csv` on `allocations_json`, `unallocated_budget_usd`, and `decision_metrics_json`; **24/24 Stage 4 tests PASS** (0.704s); **276/277 full offline suite PASS** (5.071s, 0 regressions; only pre-existing `test_initializer_and_dotenv.py` live-workspace directory assertion).
+4. **Genuine External Blocker Halted Live Execution:** During Stage 3 Live Test B (`campaign_03/case_01`, where Stage 1 succeeded), `gemini-3.8-flash` hit Google AI Studio Free Tier's **20 requests/day** project cap (`429 RESOURCE_EXHAUSTED: GenerateRequestsPerDayPerProjectPerModel-FreeTier, limit: 20, retry in 20h48m23s`). Because `37` sample cases + `500` evaluation cases cannot execute under a 20 req/day Free Tier quota and switching models or billing keys requires explicit user action/approval, paused cleanly and reported the exact blocker and next-step options.
+
+Actions:
+- Read `problem_statement.md`, `dataset/output_json.md`, `dataset/sample_output.csv`, `dataset/sample_marketing_requests.csv`.
+- Delegated T-33 (`debugger`): ran Stage 3 live smoke tests A (`case_02`: PASS 5/5 after T-34/T-34b) and B (`case_01`: Stage 1 PASS, Stage 2 blocked by Free-Tier 20 req/day quota).
+- Delegated T-34 / T-34b (`software-engineer`): fixed Stage 3 live validator/prompt issues, added transient 5xx retry across Stages 1–3, added Stage 3 repair retry & Stage 2 output-budget resilience (171/171 Stage 1–3 tests PASS).
+- Delegated T-35 (`architect`, read-only): verified exact `sample_output.csv` contract and designed `code/stage4_decision/`.
+- Delegated T-36 / T-36b (`software-engineer`): implemented `code/stage4_decision/` (8 modules) and `code/run_stage4_decision.py` (37/37 exact offline sample match on allocations, unallocated budget, and decision metrics).
+- Delegated T-37 (`test-engineer`): authored `code/tests/test_stage4_decision.py` (24 tests), verified 24/24 Stage 4 PASS and 276/277 full offline suite PASS.
+- Updated `ISSUE_TRACKER.md` and appended turn entry to `log.txt`.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (Medium)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to architect, software-engineer, test-engineer, debugger)
+Files created/modified: code/stage4_decision/{__init__,models,decision_engine,llm_service,prompt_builder,validator,context_writer,pipeline}.py, code/run_stage4_decision.py, code/tests/test_stage4_decision.py, code/stage3_experiments/{context_writer,prompt_builder,llm_service,pipeline}.py, code/run_stage3_experiments.py, code/stage2_ads/{tool_loop,prompt_builder}.py, code/run_stage2_ads.py, code/stage1_context/llm_service.py, code/tests/{test_stage1_context,test_stage2_tool_calling,test_stage3_experiments}.py, workspace/contexts/{case_02,case_01}.md, workspace/test_campaign_03.sqlite, ISSUE_TRACKER.md, log.txt
+Protected paths untouched: code/campaign_prep/, dataset/, GOAL.md, POLICIES.md, .env
+Blocker: Gemini Free-Tier daily quota exhausted on `gemini-3.8-flash` (limit: 20 requests/day; retry in ~20h48m) — prevents running Test B Stage 2/3, 37-case live sample evaluation, and 500-case live evaluation without a paid-tier API key or user-approved higher-quota model.
+
+
+## [2026-12-13T16:47:00+05:30] Model override inspection for deadline continuation
+
+User Prompt:
+With ~45 minutes before the competition deadline and `gemini-3.8-flash` Free-Tier quota exhausted, inspect Stage 1–4 model configuration and `code/run_stage4_decision.py` (strictly read-only, no `.env` access, no live API calls, no speculative edits) to determine whether `gemini-2.5-flash-lite` / `gemini-2.5-flash` can be selected without code changes, check JSON/tool-calling/validation compatibility, and return exact commands for 1-case test, sample evaluation, and full evaluation.
+
+Agent Response Summary:
+Inspected `code/run_stage4_decision.py`, `code/stage4_decision/llm_service.py`, `code/stage4_decision/pipeline.py`, and `.env.example` read-only. Confirmed zero code changes and zero `.env` edits are required: all CLIs support `--model <model_id>` (precedence: `--model` > `GEMINI_MODEL` env > `.env` > default `gemini-3.8-flash`). Confirmed `gemini-2.5-flash-lite` and `gemini-2.5-flash` are compatible with Stage 4 JSON mode (`response_mime_type="application/json"`), deterministic locked allocations/metrics, 15-rule validator, `thoughts_token_count=None`, and JSONL `--resume` checkpointing. Returned exact copy-paste commands for 1-case test, 37-case sample evaluation, and 500-case full evaluation in `--mode fast_stage4`.
+
+Actions:
+- Read `code/run_stage4_decision.py`, `code/stage4_decision/llm_service.py`, `code/stage4_decision/pipeline.py`, and `.env.example` (zero code/config/dataset/workspace files modified; `.env` untouched; zero live API calls).
+- Appended turn entry to `log.txt`.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (Medium)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator
+Files modified: log.txt only.
+
+
+## [2026-12-13T17:26:00+05:30] Deadline recovery execution — 500/500 cases completed and output.csv verified
+
+User Prompt:
+Execute the deadline recovery plan: Step 1 test `case_02` with alternate model, Step 2 run the 500-case full evaluation (`dataset/marketing_requests.csv` -> `output.csv`, `evaluation/evaluation.md`, `evaluation/usage_report.md`) with `--mode fast_stage4 --resume`, Step 4 cross-model resume if quota hit, and Step 5 final verification of `output.csv`.
+
+Agent Response Summary:
+Confirmed cross-model checkpoint independence (`workspace/eval_checkpoints/marketing_requests_fast_stage4.jsonl`). Both `gemini-2.5-flash-lite` and `gemini-2.5-flash` returned `404 NOT_FOUND` (deprecated for new users; API explicitly recommended `gemini-3.5-flash-lite`). Executed Step 1 on `case_02` with `gemini-3.5-flash-lite` (PASS, exit 0, Stage 1+2+3 prefix SHA-256 unchanged `b9f941e8...`), then ran the full 500-case evaluation with seamless cross-model `--resume` across `gemini-3.5-flash-lite` (402 cases) and `gemini-3.1-flash-lite` (98 cases). Verified `output.csv`: 500/500 completed, 0 missing, 0 extra, 0 duplicates, exact 8-column header match, 500/500 valid JSON arrays across all `*_json` columns, 500/500 exact `Decimal` budget conservation, 500/500 PASS in `evaluation/evaluation.md`, 0 secrets leaked, and full usage report written to `evaluation/usage_report.md` (510 calls, 3,517,789 total tokens, ~$0.7692 estimated cost).
+
+Actions:
+- Read `code/stage4_decision/pipeline.py` lines 740–860 to confirm model-independent checkpoint keying.
+- Delegated T-38 (`debugger`): executed Step 1 (`case_02` PASS), Step 2/4 (500-case evaluation with `--resume`), and Step 5 independent verification of `output.csv`, `evaluation/evaluation.md`, and `evaluation/usage_report.md`.
+- Updated `ISSUE_TRACKER.md` and appended turn entry to `log.txt`.
+
+Context:
+tool=antigravity-cli
+model=Gemini 4 Neon (Medium)
+Branch: main
+Worktree: main
+Parent Agent: orchestrator (delegated to debugger)
+Generated deliverables: output.csv, evaluation/evaluation.md, evaluation/usage_report.md, workspace/contexts/case_02.md (Stage 4 appended)
+Protected paths untouched: code/, dataset/, GOAL.md, POLICIES.md, .env
+Verification: 500/500 PASS; output.csv ready for submission.

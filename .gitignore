@@ -1,0 +1,13 @@
+# Local Current Campaign Workspace SQLite DB, journal/WAL/SHM files, and contexts
+workspace/
+
+# Local environment secrets and credential files (never commit real API keys)
+.env
+.env.*
+!.env.example
+.secrets
+.secrets.*
+*.pem
+*.key
+*service-account*.json
+*service_account*.json
